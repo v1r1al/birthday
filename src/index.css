@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 350 100% 98%;
+    --foreground: 350 30% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 350 30% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 30% 25%;
+
+    --primary: 340 82% 70%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 350 60% 95%;
+    --secondary-foreground: 350 30% 30%;
+
+    --muted: 350 40% 92%;
+    --muted-foreground: 350 20% 45%;
+
+    --accent: 320 70% 75%;
+    --accent-foreground: 320 60% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 40% 90%;
+    --input: 350 40% 90%;
+    --ring: 340 82% 70%;
+
+    --radius: 1rem;
+
+    /* Custom colors for birthday theme */
+    --rose: 350 80% 75%;
+    --rose-light: 350 100% 92%;
+    --blush: 340 60% 85%;
+    --cream: 40 50% 97%;
+    --gold: 45 80% 65%;
+    --sparkle: 45 100% 80%;
+
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(350 100% 95%), hsl(340 80% 92%), hsl(320 60% 95%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(340 100% 95% / 0.8), transparent 70%);
+    --gradient-shimmer: linear-gradient(90deg, transparent, hsl(45 100% 90% / 0.5), transparent);
+  }
+
+  .dark {
+    --background: 350 30% 8%;
+    --foreground: 350 20% 95%;
+    --card: 350 30% 12%;
+    --card-foreground: 350 20% 95%;
+    --primary: 340 75% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 40% 18%;
+    --secondary-foreground: 350 20% 90%;
+    --muted: 350 30% 20%;
+    --muted-foreground: 350 20% 70%;
+    --accent: 320 60% 60%;
+    --accent-foreground: 320 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-quicksand;
+    background: var(--gradient-romantic);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-dancing {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .font-quicksand {
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-pink {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4), 0 0 40px hsl(var(--primary) / 0.2);
+  }
+
+  .sparkle-text {
+    text-shadow: 0 0 10px hsl(var(--sparkle)), 0 0 20px hsl(var(--sparkle) / 0.5);
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes heart-float {
+  0% { 
+    transform: translateY(0) scale(1); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translateY(-100px) scale(0); 
+    opacity: 0; 
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heart-burst {
+  0% { transform: scale(0) translateY(0); opacity: 1; }
+  50% { transform: scale(1.2) translateY(-30px); opacity: 1; }
+  100% { transform: scale(0) translateY(-80px); opacity: 0; }
+}
+
+@keyframes heart-explode {
+  0% { 
+    transform: translate(-50%, -50%) scale(0); 
+    opacity: 1; 
+  }
+  20% { 
+    transform: translate(-50%, -50%) scale(1.3); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate(calc(-50% + var(--target-x)), calc(-50% + var(--target-y))) scale(0.5); 
+    opacity: 0; 
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 3.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+
+/* Heart burst animation class */
+.heart-burst {
+  animation: heart-burst 1s ease-out forwards;
+}
